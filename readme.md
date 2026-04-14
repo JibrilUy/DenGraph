@@ -1,38 +1,38 @@
-# DenGraph
+# Dengraph: Optimization of Thermal Fogging Intervals in
+Barangay Hotspots
 
-This repository for shelter allocation has been developed with the use of a **Quantum Genetic Algorithm (QGA)**. It optimizes the distribution of resources in a disaster relief situation.
+DenGraph is a mathematical modeling framework designed to optimize the timing and frequency of thermal fogging smoking operations. Tailored for the ecological conditions of Barangay Iba, Hagonoy, it utilizes Impulsive Differential Equations (IDE) to suppress mosquito populations while minimizing resource wastage.
 
-Since QGA uses **Qubits** rather than standard binary bits, it is able to search for solutions much more quickly and effectively than classical methods, while also allowing exploration of extremely large search spaces.
+Unlike reactive methods that begin after a case is detected, DenGraph uses numerical simulations to identify the precise "sweet spot" for interventions, preventing the larval reservoir from replenishing the adult population.
 
 ---
 
 ## 🚀 Important Features
 
-- **Quantum-Inspired**  
-  Superposition allows multiple solutions to be represented by a single chromosome.
+- **Impulsive Control Logic**  
+  Models thermal fogging as a discrete "shock" to the system rather than a continuous force, accurately reflecting real-world LGU operations..
 
-- **CFLP Solver**  
-  Specifically designed for solving the **Capacitated Facility Location Problem (CFLP)** (i.e., modeling shelters).
+- **Stage-Structured Dynamics**  
+Splits the mosquito life cycle into Larvae (L) and Adults (A) to account for the "Bounce-Back Effect.
 
-- **High Diversity**  
-  QGA avoids *local optima*, where traditional algorithms often get stuck.
+- **Barangay-Specific Calibration**
+Configured for the high-density, riverside geography of Barangay Iba, Hagonoy, utilizing local carrying capacity (K) estimates.
 
-- **Benchmarked**  
-  Includes a comparison between QGA and traditional **Genetic Algorithms (GA)** as part of the research.
+- **Objective Optimization**  
+ Balances the trade-off between public health safety (Adult suppression) and operational costs (insecticide/fuel budget).
 
 ---
 
 ## 🧠 How It Works
 
-1. **Initialization**  
-   The initial population consists of Qubits that represent all potential outcomes as a linear combination.
-
-2. **Evaluating Solutions**  
-   Each solution is evaluated based on strict capacity and resource constraints of the CFLP.
-
-3. **Population Update (Quantum Rotational Gates)**  
-   The algorithm uses quantum rotational gates to update the population, effectively steering the search toward better resource distribution.
-
+1. **Biological Initialization**  
+The model starts with the baseline mosquito population density of Barangay Iba, accounting for the hidden larval reservoir in stagnant water.
+2. **Temporal Simulation (The "Sawtooth" Model)**  
+Using a Python-based numerical solver, the algorithm simulates 60 days of population growth punctuated by fogging events.
+3. **Interval Optimization**  
+The system tests various intervals (e.g., 7-day vs. 10-day vs. 14-day) to find the interval that minimizes the Area Under the Curve (AUC) without exceeding the local government budget.
+4. **Penalty & Thresholding**  
+A penalty function is applied to any schedule that allows the mosquito population to cross the "Outbreak Threshold," ensuring only safe and feasible schedules are recommended.
 ---
 
 ## 📝 Authors
