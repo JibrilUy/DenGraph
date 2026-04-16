@@ -1,32 +1,32 @@
 import numpy as np
 from scipy.integrate import odeint
 import math
- 
+import random
 # ═══════════════════════════════════════════════════════════════════════════════
 # Model Parameters
 # ═══════════════════════════════════════════════════════════════════════════════
  
 # --- Biological Parameters ---
-r   = 5.0    # Reproduction rate (eggs laid per adult female per day), tropical humidity estimate
-K   = 2000.0  # Carrying capacity 
-mL  = 0.05    # Natural larval mortality rate per day
-mA  = 0.10    # Natural adult mortality rate per day
+r   = 3.0    # Reproduction rate (eggs laid per adult female per day), tropical humidity estimate
+K   = 51100.0  # Carrying capacity 
+mL  = 0.50    # Natural larval mortality rate per day
+mA  = 0.40    # Natural adult mortality rate per day
 v   = 0.14    # Maturation rate: larvae -> adults (per day), ~7-day larval stage
  
 # --- Fogging Parameters ---
-eps = 0.95    # Fogging efficiency (ε): fraction of adults killed per session based on DOH data(85%)
+eps = random.uniform(0.80, 0.95)    # Fogging efficiency (ε): fraction of adults killed per session based on DOH data(85%)
  
 # --- Simulation Parameters ---
 T          = 60       # Simulation period (days) — peak rainy/dengue season
-threshold     = 2000.0   # Outbreak threshold: adult population that triggers dengue risk
-L0         = 500.0   # Initial larval population
+threshold     = 2044.0   # Outbreak threshold: adult population that triggers dengue risk
+L0         = 400.0   # Initial larval population
 A0         = 200.0    # Initial adult population
  
 # --- Cost Parameters ---
 costPerSession  = 5000.0   # Operational cost per fogging session (PHP: fuel + chemical + labor)
-w1         = 0.5      # Weight for public health (AUC / mosquito-days)
-w2         = 0.5      # Weight for operational efficiency (budget)
-lambda_pen = 1e6      # Penalty coefficient for exceeding outbreak threshold
+w1         = 0.75      # Weight for public health (AUC / mosquito-days)
+w2         = 0.25      # Weight for operational efficiency (budget)
+lambda_pen = 1e6       # Penalty coefficient for exceeding outbreak threshold
  
 # --- Intervals ---
 intervals  = [3, 5, 7, 10, 14, 21]   #choosen fogging intervals (days)
