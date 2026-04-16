@@ -7,22 +7,6 @@ Unlike reactive methods that begin after a case is detected, DenGraph uses numer
 
 ---
 
-## 🚀 Important Features
-
-- **Impulsive Control Logic**  
-  Models thermal fogging as a discrete "shock" to the system rather than a continuous force, accurately reflecting real-world LGU operations..
-
-- **Stage-Structured Dynamics**  
-Splits the mosquito life cycle into Larvae (L) and Adults (A) to account for the "Bounce-Back Effect.
-
-- **Barangay-Specific Calibration**
-Configured for the high-density, riverside geography of Barangay Iba, Hagonoy, utilizing local carrying capacity (K) estimates.
-
-- **Objective Optimization**  
- Balances the trade-off between public health safety (Adult suppression) and operational costs (insecticide/fuel budget).
-
----
-
 ## 🧠 How It Works
 
 1. **Biological Initialization**  
